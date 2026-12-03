@@ -79,7 +79,7 @@
 78,R,12,3,R.12.03,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,65.2,65,1.5
 79,R,12,3A,R.12.03A,STANDARD TWIN,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st2.png,4.jpg,62.7,64.9,1.5
 80,R,12,5,R.12.05,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,60.6,64.9,1.5
-81,R,12,6,R.12.06,SPE. STANDARD,Studio,ĐN,6.804,45.234,49.559,5.020.000.000,3.932.364.800,4.468.596.364,3.798.306.910,3.664.249.018,3.530.191.127,toa1.jpg,9.svg,st2.png,9.jpg,58.2,64.9,1.5
+81,R,12,6,R.12.06,SPE. STANDARD,Studio,ĐN,6.804,45.234,49.559,5.020.000.000,3.932.364.800,4.468.596.364,3.798.306.910,3.664.249.018,3.530.191.127,toa1.jpg,9.svg,st3.png,9.jpg,58.2,64.9,1.5
 82,R,12,6A,R.12.06A,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,55.8,64.9,1.5
 83,R,12,8,R.12.08,STANDARD TWIN,Studio,ĐN,6.8,45.897,50.279,,,,,,,toa1.jpg,9.svg,st2.png,4.jpg,53.4,64.8,1.5
 84,R,12,9,R.12.09,STANDARD KING,Studio,ĐN,6.795,45.891,50.25,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,51.1,64.8,1.5
@@ -94,7 +94,7 @@
 93,R,12A,3,R.12A.03,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,65.2,65,1.5
 94,R,12A,3A,R.12A.03A,STANDARD TWIN,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st2.png,4.jpg,62.7,64.9,1.5
 95,R,12A,5,R.12A.05,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,60.6,64.9,1.5
-96,R,12A,6,R.12A.06,SPE. STANDARD,Studio,ĐN,6.804,45.234,49.559,4.980.000.000,,,,,,toa1.jpg,9.svg,st2.png,9.jpg,58.2,64.9,1.5
+96,R,12A,6,R.12A.06,SPE. STANDARD,Studio,ĐN,6.804,45.234,49.559,4.980.000.000,,,,,,toa1.jpg,9.svg,st3.png,9.jpg,58.2,64.9,1.5
 97,R,12A,6A,R.12A.06A,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,55.8,64.9,1.5
 98,R,12A,8,R.12A.08,STANDARD TWIN,Studio,ĐN,6.8,45.897,50.279,5.060.000.000,,,,,,toa1.jpg,9.svg,st2.png,4.jpg,53.4,64.8,1.5
 99,R,12A,9,R.12A.09,STANDARD KING,Studio,ĐN,6.795,45.891,50.25,5.060.000.000,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,51.1,64.8,1.5
@@ -109,7 +109,7 @@
 108,R,12B,3,R.12B.03,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,65.2,65,1.5
 109,R,12B,4,R.12B.03A,STANDARD TWIN,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st2.png,4.jpg,62.7,64.9,1.5
 110,R,12B,5,R.12B.05,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,60.6,64.9,1.5
-111,R,12B,6,R.12B.06,SPE. STANDARD,Studio,ĐN,6.804,45.234,49.559,5.060.000.000,,,,,,toa1.jpg,9.svg,st2.png,9.jpg,58.2,64.9,1.5
+111,R,12B,6,R.12B.06,SPE. STANDARD,Studio,ĐN,6.804,45.234,49.559,5.060.000.000,,,,,,toa1.jpg,9.svg,st3.png,9.jpg,58.2,64.9,1.5
 112,R,12B,6A,R.12B.06A,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,55.8,64.9,1.5
 113,R,12B,8,R.12B.08,STANDARD TWIN,Studio,ĐN,6.8,45.897,50.279,5.140.000.000,4.033.433.601,4.583.447.274,3.895.930.182,3.758.426.764,3.620.923.345,toa1.jpg,9.svg,st2.png,4.jpg,53.4,64.8,1.5
 114,R,12B,9,R.12B.09,STANDARD KING,Studio,ĐN,6.795,45.891,50.25,5.140.000.000,4.033.433.601,4.583.447.274,3.895.930.182,3.758.426.764,3.620.923.345,toa1.jpg,9.svg,st1.png,3.jpg,51.1,64.8,1.5
@@ -124,7 +124,7 @@
 123,R,15,3,R.15.03,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,65.2,65,1.5
 124,R,15,4,R.15.03A,STANDARD TWIN,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st2.png,4.jpg,62.7,64.9,1.5
 125,R,15,5,R.15.05,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,60.6,64.9,1.5
-126,R,15,6,R.15.06,SPE. STANDARD,Studio,ĐN,6.804,45.234,49.559,5.100.000.000,,,,,,toa1.jpg,9.svg,st2.png,9.jpg,58.2,64.9,1.5
+126,R,15,6,R.15.06,SPE. STANDARD,Studio,ĐN,6.804,45.234,49.559,5.100.000.000,,,,,,toa1.jpg,9.svg,st3.png,9.jpg,58.2,64.9,1.5
 127,R,15,06A,R.15.06A,STANDARD KING,Studio,ĐN,6.801,45.673,50.033,5.150.000.000,4.041.856.000,4.593.018.182,3.904.065.455,3.766.274.910,3.628.484.364,toa1.jpg,9.svg,st1.png,3.jpg,55.8,64.9,1.5
 128,R,15,8,R.15.08,STANDARD TWIN,Studio,ĐN,6.8,45.897,50.279,5.180.000.000,,,,,,toa1.jpg,9.svg,st2.png,4.jpg,53.4,64.8,1.5
 129,R,15,9,R.15.09,STANDARD KING,Studio,ĐN,6.795,45.891,50.25,5.260.000.000,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,51.1,64.8,1.5
@@ -139,7 +139,7 @@
 138,R,16,3,R.16.03,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,65.2,65,1.5
 139,R,16,4,R.16.03A,STANDARD TWIN,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st2.png,4.jpg,62.7,64.9,1.5
 140,R,16,5,R.16.05,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,60.6,64.9,1.5
-141,R,16,6,R.16.06,SPE. STANDARD,Studio,ĐN,6.804,45.234,49.559,,,,,,,toa1.jpg,9.svg,st2.png,9.jpg,58.2,64.9,1.5
+141,R,16,6,R.16.06,SPE. STANDARD,Studio,ĐN,6.804,45.234,49.559,,,,,,,toa1.jpg,9.svg,st3.png,9.jpg,58.2,64.9,1.5
 142,R,16,6A,R.16.07,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,55.8,64.9,1.5
 143,R,16,8,R.16.08,STANDARD TWIN,Studio,ĐN,6.8,45.897,50.279,,,,,,,toa1.jpg,9.svg,st2.png,4.jpg,53.4,64.8,1.5
 144,R,16,9,R.16.09,STANDARD KING,Studio,ĐN,6.795,45.891,50.25,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,51.1,64.8,1.5
@@ -154,7 +154,7 @@
 153,R,17,3,R.17.03,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,65.2,65,1.5
 154,R,17,3A,R.17.03A,STANDARD TWIN,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st2.png,4.jpg,62.7,64.9,1.5
 155,R,17,5,R.17.05,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,60.6,64.9,1.5
-156,R,17,6,R.17.06,SPE. STANDARD,Studio,ĐN,6.804,45.234,49.559,5.150.000.000,4.041.856.000,4.593.018.182,3.904.065.455,3.766.274.910,3.628.484.364,toa1.jpg,9.svg,st2.png,9.jpg,58.2,64.9,1.5
+156,R,17,6,R.17.06,SPE. STANDARD,Studio,ĐN,6.804,45.234,49.559,5.150.000.000,4.041.856.000,4.593.018.182,3.904.065.455,3.766.274.910,3.628.484.364,toa1.jpg,9.svg,st3.png,9.jpg,58.2,64.9,1.5
 157,R,17,06A,R.17.06A,STANDARD KING,Studio,ĐN,6.801,45.673,50.033,5.210.000.000,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,55.8,64.9,1.5
 158,R,17,8,R.17.08,STANDARD TWIN,Studio,ĐN,6.8,45.897,50.279,5.240.000.000,4.117.657.600,4.679.156.364,3.977.282.910,3.836.908.218,3.696.533.527,toa1.jpg,9.svg,st2.png,4.jpg,53.4,64.8,1.5
 159,R,17,9,R.17.09,STANDARD KING,Studio,ĐN,6.795,45.891,50.25,5.240.000.000,4.117.657.600,4.679.156.364,3.977.282.910,3.836.908.218,3.696.533.527,toa1.jpg,9.svg,st1.png,3.jpg,51.1,64.8,1.5
@@ -169,7 +169,7 @@
 168,R,18,3,R.18.03,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,65.2,65,1.5
 169,R,18,3A,R.18.03A,STANDARD TWIN,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st2.png,4.jpg,62.7,64.9,1.5
 170,R,18,5,R.18.05,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,60.6,64.9,1.5
-171,R,18,6,R.18.06,SPE. STANDARD,Studio,ĐN,6.804,45.234,49.559,5.330.000.000,,,,,,toa1.jpg,9.svg,st2.png,9.jpg,58.2,64.9,1.5
+171,R,18,6,R.18.06,SPE. STANDARD,Studio,ĐN,6.804,45.234,49.559,5.330.000.000,,,,,,toa1.jpg,9.svg,st3.png,9.jpg,58.2,64.9,1.5
 172,R,18,6A,R.18.06A,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,55.8,64.9,1.5
 173,R,18,8,R.18.08,STANDARD TWIN,Studio,ĐN,6.8,45.897,50.279,,,,,,,toa1.jpg,9.svg,st2.png,4.jpg,53.4,64.8,1.5
 174,R,18,9,R.18.09,STANDARD KING,Studio,ĐN,6.795,45.891,50.25,5.420.000.000,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,51.1,64.8,1.5
@@ -189,7 +189,7 @@
 188,R,21,3,R.21.03,STANDARD KING,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,65.2,65,1.5
 189,R,21,3A,R.21.03A,STANDARD TWIN,Studio,ĐN,,,,,,,,,,toa1.jpg,9.svg,st2.png,4.jpg,62.7,64.9,1.5
 190,R,21,5,R.21.05,STANDARD KING,Studio,ĐN,,,,5.490.000.000,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,60.6,64.9,1.5
-191,R,21,6,R.21.06,SPE. STANDARD,Studio,ĐN,6.809,45.239,49.564,5.550.000.000,,,,,,toa1.jpg,9.svg,st2.png,9.jpg,58.2,64.9,1.5
+191,R,21,6,R.21.06,SPE. STANDARD,Studio,ĐN,6.809,45.239,49.564,5.550.000.000,,,,,,toa1.jpg,9.svg,st3.png,9.jpg,58.2,64.9,1.5
 192,R,21,06A,R.21.06A,STANDARD KING,Studio,ĐN,6.804,45.676,50.036,5.580.000.000,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,55.8,64.9,1.5
 193,R,21,8,R.21.08,STANDARD TWIN,Studio,ĐN,6.801,45.898,50.28,5.580.000.000,,,,,,toa1.jpg,9.svg,st2.png,4.jpg,53.4,64.8,1.5
 194,R,21,9,R.21.09,STANDARD KING,Studio,ĐN,6.8,45.896,50.255,,,,,,,toa1.jpg,9.svg,st1.png,3.jpg,51.1,64.8,1.5
@@ -263,5 +263,5 @@
 262,R,26,5,R.26.05,DUPLEX JUNIOR SUITE,DUPLEX,ĐN,6.122,85.639,152.442,,,,,,,toa1.jpg,26.svg,D1c.png,6.jpg,47.5,32.9,0
 263,R,26,6,R.26.06,DUPLEX JUNIOR SUITE,DUPLEX,ĐN,,76.552,138.485,,,,,,,toa1.jpg,26.svg,D1d.png,6.jpg,41.8,32.7,0
 264,R,26,06A,R.26.06A,DUPLEX SUITE,DUPLEX,ĐN - TN,,122.465,203.468,,,,,,,toa1.jpg,26.svg,D1a.png,7.jpg,34.3,32.4,0
-265,R,27,1,R.27.01,PENTHOUSE,PENHOUSE,,,,,,,,,,,toa1.jpg,27.svg,x.png,xx.png,59.5,27.4,0
-266,R,27,2,R.27.02,PENTHOUSE,PENHOUSE,,,,,,,,,,,toa1.jpg,27.svg,x.png,xx.png,43.5,26.6,0
+265,R,27,1,R.27.01,PENHOUSE,PENHOUSE,,,,,,,,,,,toa1.jpg,27.svg,x.png,xx.png,59.5,27.4,0
+266,R,27,2,R.27.02,PENHOUSE,PENHOUSE,,,,,,,,,,,toa1.jpg,27.svg,x.png,xx.png,43.5,26.6,0
