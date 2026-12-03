@@ -4,6 +4,7 @@
 const CONFIG = {
     DATA_FILE: 'data.csv',
     DEFAULT_3D_IMAGE: 'images/toa1.jpg',
+    VIEW_360_FOLDER: 'images/view360/',
     DEFAULT_BASE_FLOOR: '7',
     PHYSICAL_FLOORS: [
         '7', '8', '9', '10', '11', '12', '12A', '12B',
@@ -15,6 +16,7 @@ const CONFIG = {
     URL_360_DIEN_HOA: 'https://radisson-virtualtour-viewer.vercel.app/',
     IS_360_DIEN_HOA_PUBLIC: false // Đổi thành true khi muốn mở link 360 diễn họa
 };
+
 const PROFIT_UNIT_TYPES = {
     'Junior Suite': 47,
     'Deluxe (Studio)': 206,
@@ -429,6 +431,10 @@ function renderApartment(row) {
     if (btnExport) btnExport.style.display = 'inline-flex';
 
     const unitCode = getCol(row, ['mã căn hộ', 'mã căn']) || '---';
+
+    // Cập nhật nút Xem 360 tầm view & tải ngầm ảnh .webp theo vùng
+    updateBalcony360Button(row, unitCode);
+
     const productType = getCol(row, ['loại hình sản phẩm', 'loại hình']);
     const productLine = getCol(row, ['dòng sản phẩm']);
     const direction = translateDirection(getCol(row, ['hướng']));
@@ -1326,6 +1332,10 @@ function close360RenderModal() {
 
 function closeModalOnBackdrop(e, modalId) {
     if (e.target.id === modalId) {
+        if (modalId === 'modalView360') {
+            closeBalcony360Modal();
+            return;
+        }
         document.getElementById(modalId).classList.remove('is-open');
         document.body.style.overflow = '';
     }
@@ -1358,6 +1368,7 @@ function initSourceProtection() {
             close360RealModal();
             close360RenderModal();
             closeProfitCalcModal();
+            closeBalcony360Modal();
             if (typeof closeInventoryModal === 'function') closeInventoryModal();
             return;
         }
@@ -1426,8 +1437,8 @@ function initLiquidGlassRefraction() {
     const imgData = ctx.createImageData(size, size);
     const data = imgData.data;
 
-    const radius = 36;      // Bo góc khớp với border-radius popup
-    const bevelWidth = 34;  // Độ dày viền kính vát cạnh bẻ cong ánh sáng
+    const radius = 36;
+    const bevelWidth = 34;
     const half = size / 2;
     const boxHalf = half - radius;
 
@@ -1443,14 +1454,13 @@ function initLiquidGlassRefraction() {
             const outY = Math.max(qy, 0);
             const outsideDist = Math.hypot(outX, outY);
             const insideDist = Math.min(Math.max(qx, qy), 0);
-            const sdf = outsideDist + insideDist - radius; // < 0 là bên trong khung
+            const sdf = outsideDist + insideDist - radius;
 
             let r = 128;
             let g = 128;
 
-            // Chỉ bẻ cong ánh sáng ở dải viền vát cạnh, giữ vùng giữa phẳng để ảnh nét tuyệt đối
             if (sdf <= 0 && sdf > -bevelWidth) {
-                const t = 1 + sdf / bevelWidth; // 0 (mép trong) -> 1 (mép ngoài)
+                const t = 1 + sdf / bevelWidth;
                 const bend = Math.sin(t * Math.PI * 0.5);
 
                 let nx = 0;
@@ -1481,7 +1491,6 @@ function initLiquidGlassRefraction() {
     mapImg.setAttribute('href', dataUrl);
     mapImg.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', dataUrl);
 
-    // Kích hoạt khúc xạ SVG trên trình duyệt hỗ trợ (Chrome / Edge)
     const isChromium = Boolean(window.chrome) && !/Firefox/i.test(navigator.userAgent);
     if (isChromium) {
         document.documentElement.classList.add('supports-liquid-refraction');
@@ -1489,7 +1498,7 @@ function initLiquidGlassRefraction() {
 }
 
 // =========================================================================
-// HỆ BẢNG TÍNH CHIA SẺ DOANH THU & LỢI NHUẬN REALTIME
+// 14. HỆ BẢNG TÍNH CHIA SẺ DOANH THU & LỢI NHUẬN REALTIME
 // =========================================================================
 let isProfitCalcInitialized = false;
 
@@ -1514,7 +1523,6 @@ function initProfitCalculator() {
         selectProfitUnitType(defaultType, true);
     }
 
-    // Đóng menu thả xuống khi bấm ra ngoài
     document.addEventListener('click', (e) => {
         const dropdown = document.getElementById('pfTypeDropdown');
         if (dropdown && !dropdown.contains(e.target)) {
@@ -1602,17 +1610,15 @@ function matchProfitUnitType(rawLine, rawProductType) {
     const pType = String(rawProductType || '').trim().toLowerCase();
     if (!line && !pType) return null;
 
-    // Loại trừ Penthouse khỏi bảng tính chia sẻ doanh thu
     if (line.includes('penthouse') || pType.includes('penthouse')) {
         return '__EXCLUDED__';
     }
 
-    // Ưu tiên bắt toàn bộ nhóm Duplex (Duplex, Duplex Suite, Duplex Junior Suite...) trước Junior Suite / Suite
     if (line.includes('duplex') || pType.includes('duplex')) {
         return 'Duplex';
     }
 
-    if (line.includes('deluxe') || line.includes('studio') || pType.includes('studio')) {
+    if (line.includes('deluxe') || line.includes('standard') || line.includes('studio') || pType.includes('studio')) {
         return 'Deluxe (Studio)';
     }
 
@@ -1622,8 +1628,8 @@ function matchProfitUnitType(rawLine, rawProductType) {
 
     if (line.includes('suite')) {
         if (line.includes('3') || pType.includes('3pn')) return 'Suite 3BR';
-        if (line.includes('2') || pType.includes('2pn')) return 'Suite 2B';
-        return 'Suite 1B';
+        if (line.includes('2') || pType.includes('2pn')) return 'Suite 2BR';
+        return 'Suite 1BR';
     }
 
     return null;
@@ -1740,4 +1746,180 @@ function recalculateProfit() {
     document.getElementById('pfNetVat10').innerText = formatProfitVND(vat10);
     document.getElementById('pfNetProfitFinal').innerText = formatProfitVND(unitNetProfit);
     document.getElementById('pfNetYield').innerText = formatProfitPercent(investmentYield);
+}
+
+// =========================================================================
+// 15. HỆ THỐNG XEM TẦM VIEW 360° BAN CÔNG (TẢI NGẦM THEO VÙNG & MỞ MƯỢT 60FPS)
+// =========================================================================
+let activeBalconyPanoViewer = null;
+let currentBalcony360Url = '';
+let currentBalcony360Title = '';
+const prefetchedView360Set = new Set();
+
+function resolveView360Path(rawVal) {
+    const clean = String(rawVal || '').trim();
+    if (!isValidValue(clean)) return '';
+
+    if (/^https?:\/\//i.test(clean) || clean.includes('/')) {
+        return clean;
+    }
+
+    // Tự động nối đuôi .webp nếu trong CSV chỉ ghi mã vùng (VD: "01" hoặc "15")
+    const hasExtension = /\.(webp|jpg|jpeg|png)$/i.test(clean);
+    const fileName = hasExtension ? clean : `${clean}.webp`;
+    return `${CONFIG.VIEW_360_FOLDER}${fileName}`;
+}
+
+function getAlternateView360Url(url) {
+    // Dự phòng trường hợp tên file có/không có số 0 đứng trước (VD: 01.webp <-> 1.webp)
+    const match = url.match(/^(.*\/)(0?)(\d+)(\.[a-z0-9]+)$/i);
+    if (!match) return '';
+    const [, prefix, zeroPad, numStr, ext] = match;
+    if (zeroPad === '0') {
+        return `${prefix}${numStr}${ext}`;
+    }
+    if (numStr.length === 1) {
+        return `${prefix}0${numStr}${ext}`;
+    }
+    return '';
+}
+
+function prefetchView360InBackground(url) {
+    if (!url || prefetchedView360Set.has(url)) return;
+    prefetchedView360Set.add(url);
+
+    const runPrefetch = () => {
+        const img = new Image();
+        img.decoding = 'async';
+        if ('fetchPriority' in img) img.fetchPriority = 'low';
+        img.src = url;
+    };
+
+    // Đợi thẻ căn hộ hiển thị mượt xong mới tải ngầm tệp .webp vào cache
+    setTimeout(() => {
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(runPrefetch, { timeout: 1500 });
+        } else {
+            runPrefetch();
+        }
+    }, 350);
+}
+
+function updateBalcony360Button(row, unitCode) {
+    const btn = document.getElementById('btnBalcony360');
+    if (!btn) return;
+
+    const rawView360 = getCol(row, ['view 360', 'view360', 'tầm view 360']);
+    const resolvedUrl = resolveView360Path(rawView360);
+
+    if (!resolvedUrl) {
+        currentBalcony360Url = '';
+        currentBalcony360Title = '';
+        btn.classList.remove('is-visible');
+        return;
+    }
+
+    currentBalcony360Url = resolvedUrl;
+    currentBalcony360Title = `Tầm view thực tế 360° • Căn ${unitCode}`;
+
+    // Kích hoạt lại hiệu ứng xuất hiện nổi bật mỗi khi đổi mã căn
+    btn.classList.remove('is-visible');
+    void btn.offsetWidth;
+    btn.classList.add('is-visible');
+
+    prefetchView360InBackground(resolvedUrl);
+}
+
+function initPannellumInstance(panoUrl, containerEl, loaderEl, triedAlternate = false) {
+    if (activeBalconyPanoViewer) {
+        try { activeBalconyPanoViewer.destroy(); } catch (_) {}
+        activeBalconyPanoViewer = null;
+    }
+
+    activeBalconyPanoViewer = pannellum.viewer('panoramaViewer', {
+        type: 'equirectangular',
+        panorama: panoUrl,
+        autoLoad: true,
+        autoRotate: -1.8,
+        compass: false,
+        showFullscreenCtrl: true,
+        showZoomCtrl: true,
+        mouseZoom: true,
+        hfov: 100,
+        minHfov: 50,
+        maxHfov: 120
+    });
+
+    activeBalconyPanoViewer.on('load', () => {
+        if (loaderEl) loaderEl.classList.add('is-hidden');
+        containerEl.classList.add('is-ready');
+    });
+
+    activeBalconyPanoViewer.on('error', () => {
+        if (!triedAlternate) {
+            const altUrl = getAlternateView360Url(panoUrl);
+            if (altUrl && altUrl !== panoUrl) {
+                initPannellumInstance(altUrl, containerEl, loaderEl, true);
+                return;
+            }
+        }
+        if (loaderEl) {
+            loaderEl.innerHTML = '<span>Chưa tìm thấy tệp ảnh tầm view 360° cho căn hộ này.</span>';
+        }
+    });
+}
+
+function openBalcony360Modal() {
+    if (!currentBalcony360Url) return;
+
+    const modal = document.getElementById('modalView360');
+    const titleEl = document.getElementById('view360ModalTitle');
+    const loaderEl = document.getElementById('view360Loader');
+    const containerEl = document.getElementById('panoramaViewer');
+    if (!modal || !containerEl) return;
+
+    if (titleEl) titleEl.innerText = currentBalcony360Title;
+    if (loaderEl) {
+        loaderEl.innerHTML = '<div class="view360-spinner"></div><span>Đang dựng không gian 360°...</span>';
+        loaderEl.classList.remove('is-hidden');
+    }
+    containerEl.classList.remove('is-ready');
+
+    if (activeBalconyPanoViewer) {
+        try { activeBalconyPanoViewer.destroy(); } catch (_) {}
+        activeBalconyPanoViewer = null;
+    }
+
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+
+    // Lùi khởi tạo WebGL 1 khung hình để hiệu ứng mở popup chạy mượt 60fps
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            if (!modal.classList.contains('is-open')) return;
+
+            if (typeof pannellum === 'undefined') {
+                if (loaderEl) loaderEl.innerHTML = '<span>Không thể nạp trình xem 360°. Vui lòng tải lại trang.</span>';
+                return;
+            }
+
+            initPannellumInstance(currentBalcony360Url, containerEl, loaderEl, false);
+        });
+    });
+}
+
+function closeBalcony360Modal() {
+    const modal = document.getElementById('modalView360');
+    if (!modal || !modal.classList.contains('is-open')) return;
+
+    modal.classList.remove('is-open');
+    document.body.style.overflow = '';
+
+    // Đợi hiệu ứng thu mờ popup kết thúc rồi mới giải phóng VRAM
+    setTimeout(() => {
+        if (!modal.classList.contains('is-open') && activeBalconyPanoViewer) {
+            try { activeBalconyPanoViewer.destroy(); } catch (_) {}
+            activeBalconyPanoViewer = null;
+        }
+    }, 280);
 }

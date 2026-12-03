@@ -14,15 +14,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261203">
 
+    <!-- Thư viện xuất ảnh & trình xem 360° WebGL -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+    <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 </head>
 <body oncontextmenu="return false;" ondragstart="return false;">
 
 <div class="app-wrapper">
     <!-- KHUNG HIỂN THỊ CHÍNH VỪA KHÍT 1 MÀN HÌNH -->
     <div class="viewport-stage">
+        <!-- THANH CÔNG CỤ PHÍA TRÊN -->
         <!-- THANH CÔNG CỤ PHÍA TRÊN -->
         <header class="top-toolbar">
             <div class="toolbar-left">
@@ -59,7 +63,7 @@
                 <span id="statusToast" class="status-toast">Đang tải dữ liệu...</span>
             </div>
 
-           <div class="toolbar-right">
+            <div class="toolbar-right">
                 <button type="button" class="btn-toolbar btn-profit-calc" onclick="openProfitCalcModal()">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="4" y="2" width="16" height="20" rx="2"></rect>
@@ -100,6 +104,21 @@
                     <div class="building-3d-card" id="card3D">
                         <img id="img3D" src="images/toa1.jpg" alt="Phối cảnh tòa nhà Radisson Collection Ha Long Bay" draggable="false" onerror="handleImageFallback(this, '3d')">
                         <div id="placeholder3D" class="image-placeholder" style="display: none;">Chưa có ảnh phối cảnh tòa nhà</div>
+
+                        <!-- NÚT XEM 360 TẦM VIEW NỔI BẬT NGAY TRÊN KHUNG TÒA NHÀ -->
+                        <button type="button" id="btnBalcony360" class="btn-balcony-360" data-html2canvas-ignore="true" onclick="openBalcony360Modal()" title="Xem thực tế tầm view 360° từ ban công căn hộ">
+                            <span class="btn-360-icon-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <ellipse cx="12" cy="12" rx="10" ry="4.2"></ellipse>
+                                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                </svg>
+                            </span>
+                            <span class="btn-360-text">Xem 360 tầm view</span>
+                            <svg class="btn-360-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
 
                         <div id="marker3DWrapper" class="marker-3d-wrapper" style="display: none;">
                             <span class="marker-dot"></span>
@@ -264,6 +283,28 @@
     </div>
 </div>
 
+<!-- POPUP 4: XEM TẦM VIEW 360° TỪ BAN CÔNG CĂN HỘ -->
+<div id="modalView360" class="modal-overlay view360-overlay" onclick="closeModalOnBackdrop(event, 'modalView360')">
+    <div class="view360-dialog">
+        <div class="view360-topbar">
+            <div class="view360-badge-group">
+                <span class="view360-dot"></span>
+                <span id="view360ModalTitle" class="view360-title">Tầm view thực tế 360°</span>
+            </div>
+            <button type="button" class="view360-close-btn" onclick="closeBalcony360Modal()" title="Đóng">&times;</button>
+        </div>
+
+        <div id="view360Loader" class="view360-loader">
+            <div class="view360-spinner"></div>
+            <span>Đang dựng không gian 360°...</span>
+        </div>
+
+        <div id="panoramaViewer" class="panorama-canvas-box"></div>
+
+        <div class="view360-hint">Nhấn giữ và kéo để xoay 360° • Cuộn chuột hoặc chụm 2 ngón tay để thu phóng</div>
+    </div>
+</div>
+
 <!-- CẢNH BÁO BẢO MẬT KHI MỞ CÔNG CỤ KIỂM TRA CODE -->
 <div id="devtoolsSecurityShield">
     <div class="shield-box">
@@ -286,7 +327,7 @@
     <p>Vui lòng xoay ngang thiết bị di động<br>để trải nghiệm đánh dấu quỹ căn tốt nhất!</p>
 </div>
 
-    <!-- Bộ lọc khúc xạ quang học Liquid Glass -->
+<!-- Bộ lọc khúc xạ quang học Liquid Glass -->
 <svg style="position: fixed; width: 0; height: 0; pointer-events: none;" aria-hidden="true">
     <defs>
         <filter id="liquidGlassFilter" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
@@ -496,6 +537,6 @@
         </div>
     </div>
 </div>
-<script src="script.js"></script>
+<script src="script.js?v=20261203"></script>
 </body>
 </html>
