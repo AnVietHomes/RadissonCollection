@@ -1331,18 +1331,15 @@ function close360RenderModal() {
 }
 
 function closeModalOnBackdrop(e, modalId) {
+    if (modalId === 'modalView360') return;
     if (e.target.id === modalId) {
-        if (modalId === 'modalView360') {
-            closeBalcony360Modal();
-            return;
-        }
         document.getElementById(modalId).classList.remove('is-open');
         document.body.style.overflow = '';
     }
 }
 
 // =========================================================================
-// 12. CHẾ ĐỘ BẢO VỆ MÃ NGUỒN (CẤM F12, CẤM COPY, CẤM KIỂM TRA CODE)
+// 12. CHẾ ĐỘ BẢO VỆ MÃ NGUỒN (CẤM F12, CẤM COPY, KHÔNG BÁO NHẦM KHI ZOOM WEB)
 // =========================================================================
 function initSourceProtection() {
     document.addEventListener('contextmenu', e => {
@@ -1368,7 +1365,6 @@ function initSourceProtection() {
             close360RealModal();
             close360RenderModal();
             closeProfitCalcModal();
-            closeBalcony360Modal();
             if (typeof closeInventoryModal === 'function') closeInventoryModal();
             return;
         }
@@ -1404,16 +1400,37 @@ function initSourceProtection() {
         }
     }, true);
 
+    // Tính tỷ lệ Scale gốc của hệ điều hành để loại trừ thao tác Zoom in/out trình duyệt
+    const standardScales = [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 3];
+    const initDpr = window.devicePixelRatio || 1;
+    const initRatio = window.innerWidth > 0 ? (window.outerWidth / window.innerWidth) : 1;
+    let baseOsScale = initDpr;
+
+    if (initRatio > 1.03) {
+        const estimatedOs = initDpr / initRatio;
+        const nearest = standardScales.reduce((prev, curr) =>
+            Math.abs(curr - estimatedOs) < Math.abs(prev - estimatedOs) ? curr : prev
+        );
+        if (Math.abs(nearest - estimatedOs) < 0.04) {
+            baseOsScale = nearest;
+        }
+    }
+
     const shield = document.getElementById('devtoolsSecurityShield');
     setInterval(() => {
         try {
             console.clear();
         } catch (_) {}
 
-        if (window.innerWidth >= 900) {
-            const widthDiff = window.outerWidth - window.innerWidth;
-            const heightDiff = window.outerHeight - window.innerHeight;
-            if (widthDiff > 240 || heightDiff > 240) {
+        const currentDpr = window.devicePixelRatio || 1;
+        const zoomFactor = currentDpr / baseOsScale;
+        const normalizedInnerW = window.innerWidth * zoomFactor;
+        const normalizedInnerH = window.innerHeight * zoomFactor;
+
+        if (normalizedInnerW >= 900) {
+            const widthDiff = window.outerWidth - normalizedInnerW;
+            const heightDiff = window.outerHeight - normalizedInnerH;
+            if (widthDiff > 260 || heightDiff > 260) {
                 if (shield) shield.classList.add('is-blocked');
             } else {
                 if (shield) shield.classList.remove('is-blocked');
